@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Session</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Create Attendance Session</h2>
+
+    <input id="class_name" placeholder="Class Name">
+
+    <button onclick="create()">Generate Session</button>
+
+    <p id="msg"></p>
+
+</div>
+
+<script>
+function create(){
+
+    let className = document.getElementById("class_name").value;
+
+    fetch("/teacher/create_session", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            class_name: className,
+            lat: 31.5204,
+            lng: 74.3587,
+            token: localStorage.getItem("token")
+        })
+    })
+    .then(r => r.json())
+    .then(d => {
+
+        if(d.session_id){
+            window.location.href = "/qr_display?session_id=" + d.session_id;
+        }
+        else{
+            alert(d.message);
+        }
+
+    })
+    .catch(err => console.log("ERROR:", err));
+
+}
+</script>
+
+</body>
+</html>

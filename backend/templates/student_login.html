@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Student Login</h2>
+
+    <input id="student_id" placeholder="Student ID">
+    <input id="cnic" placeholder="CNIC">
+
+    <button onclick="login()">Login</button>
+
+    <p id="msg"></p>
+
+</div>
+
+<script>
+function login(){
+    fetch("/student/login",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            student_id:student_id.value,
+            cnic:cnic.value
+        })
+    })
+    .then(r=>r.json())
+    .then(d=>{
+        msg.innerText=d.message;
+
+        if(d.message==="Login successful"){
+            window.location.href="/scan";
+        }
+    });
+}
+if(d.message === "Login successful"){
+
+    localStorage.setItem("student_id", d.student_id);
+    localStorage.setItem("class_name", d.class_name);
+
+    window.location.href="/scan";
+}
+</script>
+
+</body>
+</html>

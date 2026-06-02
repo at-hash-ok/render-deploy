@@ -1,0 +1,46 @@
+<!DOCTYPE html> 
+<html> 
+    <head> 
+    <title>Add Student</title> 
+    <link rel="stylesheet" href="/static/style.css"> 
+</head> 
+<body> <div class="box"> 
+    <h2>Add Student</h2> 
+    <input id="student_id" placeholder="Student ID">
+     <input id="name" placeholder="Name"> 
+     <input id="father" placeholder="Father Name"> 
+     <input id="cnic" placeholder="CNIC">
+      <input id="class_name" placeholder="Class"> 
+      <input id="course" placeholder="Course">
+      <button onclick="add()">Add Student</button>
+       <p id="msg"></p>
+     </div>
+<script>
+function add(){
+
+    let data = {
+        student_id: document.getElementById("student_id").value,
+        name: document.getElementById("name").value,
+        father_name: document.getElementById("father").value,
+        cnic: document.getElementById("cnic").value,
+        class_name: document.getElementById("class_name").value,
+        course: document.getElementById("course").value
+    };
+
+    fetch("/teacher/add_student", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(d => {
+        document.getElementById("msg").innerText = d.message;
+    })
+    .catch(err => {
+        console.log("ERROR:", err);
+    });
+
+}
+</script></body></html>

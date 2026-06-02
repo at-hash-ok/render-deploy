@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Display</title>
+
+   
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Live Attendance QR</h2>
+    <canvas id="qr"></canvas>
+</div>
+
+<!-- 1. LOAD QR LIBRARY FIRST -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<!-- 2. LOAD YOUR JS -->
+<script src="/static/qr.js"></script>
+
+<!-- 3. RUN INIT AFTER PAGE LOAD -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("QRCode:", typeof QRCode); // must NOT be undefined
+
+    if (typeof QRCode !== "undefined") {
+        initQR("TEST_SESSION");
+    } else {
+        alert("QR library not loaded!");
+    }
+});
+</script>
+</body>
+</html>

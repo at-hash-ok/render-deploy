@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Teacher Login</h2>
+
+    <input id="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="msg"></p>
+
+    <p>New teacher? <a href="/teacher_register">Register here</a></p>
+</div>
+
+<script>
+function login(){
+    fetch("/teacher/login", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            email: email.value,
+            password: password.value
+        })
+    })
+    .then(r=>r.json())
+    .then(d=>{
+        msg.innerText = d.message;
+
+        if(d.token){
+            localStorage.setItem("token", d.token);
+            window.location.href="/teacher_dashboard";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

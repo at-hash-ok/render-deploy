@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Teacher Dashboard</h2>
+
+    <button onclick="location.href='/add_student'">Add Student</button>
+    <button onclick="location.href='/create_session'">Create Session</button>
+
+    <button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+function logout(){
+    localStorage.removeItem("token");
+    window.location.href="/teacher_login";
+}
+</script>
+
+</body>
+</html>
